@@ -1,5 +1,9 @@
 # Emotion Compass ✳
 
+### [🌐 Open the live Emotion Compass website](https://xiaowen-chen-learner.github.io/Emotion-Compass/)
+
+**[Launch interactive emotion wheel →](https://xiaowen-chen-learner.github.io/Emotion-Compass/)** · [Source code](https://github.com/Xiaowen-CHEN-Learner/Emotion-Compass)
+
 An interactive, responsive emotion and feeling wheel for identifying, naming, and reflecting on feelings.
 
 > **Core idea:** When a feeling becomes easier to describe, it may become easier to understand and respond to intentionally.
@@ -27,11 +31,10 @@ python3 -m http.server 8000
 
 Visit http://localhost:8000.
 
-## Publish using GitHub Pages
-1. Create a repository named `Emotion-Compass`.
-2. Upload `index.html`, `styles.css`, `app.js` and `README.md` to its default branch.
-3. In **Settings → Pages**, under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-4. The public site will be available at `https://YOUR-USERNAME.github.io/Emotion-Compass/` after GitHub Pages finishes building.
+## Live deployment
+The website is published at **https://xiaowen-chen-learner.github.io/Emotion-Compass/** using GitHub Pages from the `main` branch (repository root). To manage deployment, open **Settings → Pages** in this repository.
+
+To display the link in GitHub's **About → Website** field as well, select the gear icon next to About on the repository homepage and enter `https://xiaowen-chen-learner.github.io/Emotion-Compass/`.
 
 ## Accessibility
 - Visible focus states and screen-reader labels for interactive elements.
