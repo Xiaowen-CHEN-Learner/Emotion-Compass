@@ -14,7 +14,8 @@ An interactive, responsive emotion and feeling wheel for identifying, naming, an
 - Contextual descriptions, self-reflection prompts, and gentle next-step suggestions.
 - Original illustrated SVG scenes representing the selected emotion, with a mood-specific expressive character and feeling-specific visual symbol.
 - American English pronunciation via browser speech synthesis (`en-US`) for every selected wheel word, subject to device/browser voice availability.
-- Original short illustrative stories for all 84 specific feelings, plus the broader emotion families and intermediate categories.
+- **Clear, unique meanings for all 118 wheel labels:** six core emotions, 28 middle-ring categories, and 84 specific feelings. Definitions distinguish easily confused feelings (such as envy versus jealousy).
+- **Immersive first-person-adjacent / second-person mini-stories for all 118 labels:** original grounded scenes with sensory details, inner reactions, and a moment of emotional tension. Scenes invite reflection, not diagnosis.
 - **Private feeling journal** with intensity slider, triggers, needs, and simple trend snapshots (count, average intensity and most frequently recorded feeling).
 - Local-only storage (`localStorage`): no login, database, analytics or server transmission. Speech uses built-in browser speech synthesis; voice availability and whether a voice is processed locally or by the browser's speech service depend on the user's browser/device.
 - Export journal entries as JSON; remove individual entries or all local records.
@@ -36,6 +37,9 @@ The website is published at **https://xiaowen-chen-learner.github.io/Emotion-Com
 
 To display the link in GitHub's **About → Website** field as well, select the gear icon next to About on the repository homepage and enter `https://xiaowen-chen-learner.github.io/Emotion-Compass/`.
 
+## Editorial approach
+Every wheel term now has a concise, tailored meaning and a sensory, second-person scenario. The scenes are fictional illustrations, not universal emotional scripts or clinical definitions. Some terms—such as *hysterical* and *depressed*—require especially careful interpretation; the guide provides context without labeling the reader.
+
 ## Accessibility
 - Visible focus states and screen-reader labels for interactive elements.
 - Reduced-motion preferences respected.
@@ -48,4 +52,4 @@ Journal entries stay in the browser used to create them, unless the visitor choo
 Built around the supplied **Emotion & Feeling Wheel** reference and the idea: *understanding and clearly describing a feeling can support greater self-awareness.* The original interface and implementation are independent of the reference illustration.
 
 ## Tech
-Vanilla HTML, CSS and JavaScript; inline SVG generated from structured emotion data. `emotion-examples.js` must be loaded before `app.js`. No dependencies or tracking.
+Vanilla HTML, CSS and JavaScript; inline SVG generated from structured emotion data. `emotion-examples.js` (original icons and legacy story fallback) and `emotion-guide.js` (118 definitions and immersive scenes) must load before `app.js`. No dependencies or tracking.
