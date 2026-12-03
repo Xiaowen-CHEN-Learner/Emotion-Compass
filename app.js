@@ -30,9 +30,14 @@ function drawWheel(){svg.replaceChildren();const start=-60;const sector=360/grou
 /* Contextual illustration and US-English pronunciation.
    Images are original browser-drawn SVG scenes; no external image or speech API is used. */
 function storyFor(item){
+ const guide=emotionGuide[item.name];
+ if(guide?.story)return guide.story;
  if(item.level===1)return categoryStories[item.name]||item.group.description;
  if(item.level===2)return middleStories[item.name]||categoryStories[item.group.name];
  return emotionExamples[item.name]?.story||middleStories[item.sub]||categoryStories[item.group.name];
+}
+function meaningFor(item){
+ return emotionGuide[item.name]?.meaning||item.group.description;
 }
 function iconFor(item){
  if(item.level===3)return emotionExamples[item.name]?.icon||item.group.emoji;
@@ -94,7 +99,7 @@ function pronounceSelected(){
 }
 $('pronounceEmotion').addEventListener('click',pronounceSelected);
 
-function choose(item){selected=item;const g=item.group;const specific=item.level===3;const sub=item.level>=2;const title=item.name;const feelingContext=specific?`${title.toLowerCase()} is one way ${g.name.toLowerCase()} can show up. Notice whether this word genuinely fits your experience, or whether a nearby feeling fits better.`:sub?`${title} is a shade of ${g.name.toLowerCase()}. Explore the outer ring to find a more precise description.`:g.description;
+function choose(item){selected=item;const g=item.group;const specific=item.level===3;const sub=item.level>=2;const title=item.name;const feelingContext=meaningFor(item);
  $('detailEmpty').hidden=true;$('detailContent').hidden=false;$('emotionTag').textContent=g.name.toUpperCase();$('emotionTag').style.background=g.color;$('detailEmoji').textContent=g.emoji;$('detailStory').textContent=storyFor(item);$('pronounceStatus').textContent='';$('pronounceEmotion').setAttribute('aria-label','Hear '+title+' in American English');drawEmotionArt(item);$('detailTitle').textContent=title;$('detailDescription').textContent=feelingContext;$('detailVoice').textContent=`“I feel ${title.toLowerCase()} because something important to me is happening.”`;$('detailQuestion').textContent=g.question;$('detailAction').textContent=g.action;$('selectedFeeling').value=specific?item.name:'';$('wheelCenter').querySelector('span').textContent=title.toUpperCase();drawWheel();if(innerWidth<1000){$('detailContent').scrollIntoView({behavior:'smooth',block:'nearest'})}}
 function reset(){if('speechSynthesis' in window)window.speechSynthesis.cancel();selected=null;matchQuery='';$('emotionSearch').value='';$('detailEmpty').hidden=false;$('detailContent').hidden=true;$('emotionTag').textContent='START HERE';$('emotionTag').removeAttribute('style');$('wheelCenter').querySelector('span').innerHTML='HOW DO<br>YOU FEEL?';drawWheel();renderSearchResults()}
 
