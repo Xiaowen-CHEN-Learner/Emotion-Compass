@@ -26,9 +26,77 @@ function wheelPart(r0,r1,a0,a1,label,level,g,meta){const active=selected&&(selec
  if(level===3&&label.length>12)text.setAttribute('textLength',Math.min(75,label.length*5.2)); if(level===3&&label.length>12)text.setAttribute('lengthAdjust','spacingAndGlyphs');
 }
 function drawWheel(){svg.replaceChildren();const start=-60;const sector=360/groups.length;groups.forEach((g,gi)=>{const a=start+gi*sector;wheelPart(64,139,a,a+sector,g.name,1,g,{group:g,name:g.name,level:1});g.subs.forEach((s,si)=>{let s0=a+si*sector/g.subs.length,s1=a+(si+1)*sector/g.subs.length;wheelPart(139,230,s0,s1,s[0],2,g,{group:g,name:s[0],sub:s[0],level:2});s[1].forEach((f,fi)=>{const f0=s0+fi*(s1-s0)/s[1].length,f1=s0+(fi+1)*(s1-s0)/s[1].length;wheelPart(230,317,f0,f1,f,3,g,{group:g,name:f,sub:s[0],level:3})})})});}
+
+/* Contextual illustration and US-English pronunciation.
+   Images are original browser-drawn SVG scenes; no external image or speech API is used. */
+function storyFor(item){
+ if(item.level===1)return categoryStories[item.name]||item.group.description;
+ if(item.level===2)return middleStories[item.name]||categoryStories[item.group.name];
+ return emotionExamples[item.name]?.story||middleStories[item.sub]||categoryStories[item.group.name];
+}
+function iconFor(item){
+ if(item.level===3)return emotionExamples[item.name]?.icon||item.group.emoji;
+ if(item.level===2)return emotionExamples[item.group.subs.find(s=>s[0]===item.name)?.[1]?.[0]]?.icon||item.group.emoji;
+ return item.group.emoji;
+}
+function drawEmotionArt(item){
+ const s=$('emotionIllustration');s.replaceChildren();const group=item.group.name;
+ const hues={Joy:['#eaf7dc','#b8e2ac'],Love:['#fff1d8','#ffc7ba'],Fear:['#eee5e5','#bfc6d8'],Anger:['#fce4dc','#e8a6ad'],Sadness:['#e4e8f8','#b9c2e9'],Surprise:['#e2f4ec','#a9dbcf']};
+ const [sky,ground]=hues[group];
+ node('rect',{x:0,y:0,width:480,height:270,fill:sky},s);
+ node('circle',{cx:379,cy:66,r:47,fill:'#ffffff',opacity:'.55'},s);
+ node('circle',{cx:93,cy:48,r:12,fill:'#ffffff',opacity:'.65'},s);
+ node('path',{d:'M0 212 Q108 168 245 211 Q356 165 480 205 V270 H0Z',fill:ground},s);
+ node('ellipse',{cx:237,cy:243,rx:96,ry:12,fill:'#314a42',opacity:'.11'},s);
+ // Simple expressive character with a changing face
+ node('path',{d:'M175 258 Q170 177 237 175 Q304 177 300 258Z',fill:group==='Anger'?'#bd6e75':group==='Sadness'?'#7e9abc':'#578c80'},s);
+ node('rect',{x:223,y:156,width:28,height:31,rx:13,fill:'#f3c3a6'},s);
+ node('circle',{cx:237,cy:117,r:66,fill:'#f3c3a6'},s);
+ node('path',{d:'M174 104 Q163 45 222 44 Q270 18 294 85 Q275 74 260 70 Q222 109 174 104Z',fill:'#4b4d55'},s);
+ const wide=group==='Fear'||group==='Surprise';const angry=group==='Anger';
+ const y=118;
+ for(const x of [214,260]){
+  node('ellipse',{cx:x,cy:y,rx:wide?6:4.5,ry:wide?8:5.5,fill:'#343d41'},s);
+ }
+ if(angry){
+  node('path',{d:'M200 103 L224 111 M250 111 L274 103',fill:'none',stroke:'#4c3d3c','stroke-width':5,'stroke-linecap':'round'},s);
+ }else{
+  node('path',{d:wide?'M201 103 Q214 95 226 103 M248 103 Q260 95 273 103':'M201 105 Q214 101 225 105 M248 105 Q261 101 273 105',fill:'none',stroke:'#695047','stroke-width':3,'stroke-linecap':'round'},s);
+ }
+ const mouths={Joy:'M211 145 Q237 169 264 145',Love:'M215 146 Q237 164 260 146',Fear:'M227 144 Q237 135 247 144 Q247 160 237 160 Q227 160 227 144',Anger:'M217 158 Q237 140 257 158',Sadness:'M215 160 Q237 138 260 160',Surprise:'M228 143 Q237 135 246 143 Q251 165 237 168 Q223 165 228 143'};
+ node('path',{d:mouths[group],fill:'none',stroke:'#8f554d','stroke-width':4,'stroke-linecap':'round'},s);
+ if(group==='Sadness')node('path',{d:'M209 129 Q197 146 209 157 Q218 146 209 129Z',fill:'#88b9e2'},s);
+ if(group==='Love'){
+  node('text',{x:306,y:128,'font-size':48,'text-anchor':'middle'},s).textContent='♥';
+ }
+ if(group==='Surprise'||group==='Joy')node('path',{d:'M130 85 l8 -20 8 20 20 8 -20 8 -8 20 -8 -20 -20 -8Z',fill:'#fff',opacity:'.75'},s);
+ if(group==='Fear')node('path',{d:'M340 48 q12 -10 24 0 m-24 11 q12 -10 24 0',fill:'none',stroke:'#8997aa','stroke-width':3},s);
+ const emoji=node('text',{x:382,y:168,'font-size':59,'text-anchor':'middle','dominant-baseline':'middle'},s);emoji.textContent=iconFor(item);
+ s.setAttribute('aria-label','Illustrated '+item.name.toLowerCase()+' feeling, shown through an expressive character and '+iconFor(item)+' symbol');
+ $('artCaption').textContent='A visual metaphor for '+item.name.toLowerCase();
+}
+function pronounceSelected(){
+ const status=$('pronounceStatus');
+ if(!selected)return;
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
+  status.textContent='Speech playback is unavailable in this browser.';return;
+ }
+ const synth=window.speechSynthesis;synth.cancel();
+ const utterance=new SpeechSynthesisUtterance(selected.name);
+ utterance.lang='en-US';utterance.rate=.82;utterance.pitch=1;
+ const voices=synth.getVoices();
+ const usVoice=voices.find(v=>v.lang.toLowerCase()==='en-us'&&v.localService)||voices.find(v=>v.lang.toLowerCase()==='en-us');
+ if(usVoice)utterance.voice=usVoice;
+ status.textContent='Playing American English pronunciation…';
+ utterance.onend=()=>{status.textContent='Pronunciation finished.'};
+ utterance.onerror=()=>{status.textContent='Audio could not play. Check browser speech settings.'};
+ synth.speak(utterance);
+}
+$('pronounceEmotion').addEventListener('click',pronounceSelected);
+
 function choose(item){selected=item;const g=item.group;const specific=item.level===3;const sub=item.level>=2;const title=item.name;const feelingContext=specific?`${title.toLowerCase()} is one way ${g.name.toLowerCase()} can show up. Notice whether this word genuinely fits your experience, or whether a nearby feeling fits better.`:sub?`${title} is a shade of ${g.name.toLowerCase()}. Explore the outer ring to find a more precise description.`:g.description;
- $('detailEmpty').hidden=true;$('detailContent').hidden=false;$('emotionTag').textContent=g.name.toUpperCase();$('emotionTag').style.background=g.color;$('detailEmoji').textContent=g.emoji;$('detailTitle').textContent=title;$('detailDescription').textContent=feelingContext;$('detailVoice').textContent=`“I feel ${title.toLowerCase()} because something important to me is happening.”`;$('detailQuestion').textContent=g.question;$('detailAction').textContent=g.action;$('selectedFeeling').value=specific?item.name:'';$('wheelCenter').querySelector('span').textContent=title.toUpperCase();drawWheel();if(innerWidth<1000){$('detailContent').scrollIntoView({behavior:'smooth',block:'nearest'})}}
-function reset(){selected=null;matchQuery='';$('emotionSearch').value='';$('detailEmpty').hidden=false;$('detailContent').hidden=true;$('emotionTag').textContent='START HERE';$('emotionTag').removeAttribute('style');$('wheelCenter').querySelector('span').innerHTML='HOW DO<br>YOU FEEL?';drawWheel();renderSearchResults()}
+ $('detailEmpty').hidden=true;$('detailContent').hidden=false;$('emotionTag').textContent=g.name.toUpperCase();$('emotionTag').style.background=g.color;$('detailEmoji').textContent=g.emoji;$('detailStory').textContent=storyFor(item);$('pronounceStatus').textContent='';$('pronounceEmotion').setAttribute('aria-label','Hear '+title+' in American English');drawEmotionArt(item);$('detailTitle').textContent=title;$('detailDescription').textContent=feelingContext;$('detailVoice').textContent=`“I feel ${title.toLowerCase()} because something important to me is happening.”`;$('detailQuestion').textContent=g.question;$('detailAction').textContent=g.action;$('selectedFeeling').value=specific?item.name:'';$('wheelCenter').querySelector('span').textContent=title.toUpperCase();drawWheel();if(innerWidth<1000){$('detailContent').scrollIntoView({behavior:'smooth',block:'nearest'})}}
+function reset(){if('speechSynthesis' in window)window.speechSynthesis.cancel();selected=null;matchQuery='';$('emotionSearch').value='';$('detailEmpty').hidden=false;$('detailContent').hidden=true;$('emotionTag').textContent='START HERE';$('emotionTag').removeAttribute('style');$('wheelCenter').querySelector('span').innerHTML='HOW DO<br>YOU FEEL?';drawWheel();renderSearchResults()}
 
 function renderSearchResults(){
  const host=$('searchResults');host.replaceChildren();
