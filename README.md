@@ -15,7 +15,7 @@ An interactive, responsive emotion and feeling wheel for identifying, naming, an
 - Original illustrated SVG scenes representing the selected emotion, with a mood-specific expressive character and feeling-specific visual symbol.
 - American English pronunciation via browser speech synthesis (`en-US`) for every selected wheel word, subject to device/browser voice availability.
 - **Clear, unique meanings for all 118 wheel labels:** six core emotions, 28 middle-ring categories, and 84 specific feelings. Definitions distinguish easily confused feelings (such as envy versus jealousy).
-- **Immersive first-person-adjacent / second-person mini-stories for all 118 labels:** original grounded scenes with sensory details, inner reactions, and a moment of emotional tension. Scenes invite reflection, not diagnosis.
+- **Immersive second-person mini-stories for all 118 labels:** original everyday scenes with sensory details, inner reactions, and a vivid emotional moment. Each story invites readers to imagine the feeling without presenting a universal script.
 - **Private feeling journal** with intensity slider, triggers, needs, and simple trend snapshots (count, average intensity and most frequently recorded feeling).
 - Local-only storage (`localStorage`): no login, database, analytics or server transmission. Speech uses built-in browser speech synthesis; voice availability and whether a voice is processed locally or by the browser's speech service depend on the user's browser/device.
 - Export journal entries as JSON; remove individual entries or all local records.
